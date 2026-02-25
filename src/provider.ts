@@ -239,13 +239,12 @@ export class WokeProvider implements vscode.CodeActionProvider {
       };
 
       const options = vscode.workspace.rootPath ? { cwd: vscode.workspace.rootPath } : undefined;
-      let args: string[] = [];
-      args.concat(this.settings.customArgs);
+      let args: string[] = this.settings.customArgs.slice(0);
 
       if (useBufferArgs) {
-        args = WokeProvider.bufferArgs;
+        args = args.concat(WokeProvider.bufferArgs);
       } else {
-        args = WokeProvider.fileArgs.slice(0);
+        args = args.concat(WokeProvider.fileArgs);
         args.push(textDocument.fileName);
       }
 
